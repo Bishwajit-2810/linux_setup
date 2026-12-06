@@ -205,4 +205,4 @@ qbittorrent
 spotify-launcher
 steam
 telegram-desktop
-thunderbird
+#thunderbird
