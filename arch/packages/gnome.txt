@@ -14,3 +14,4 @@ ptyxis
 # ── GNOME Apps & Tools ────────────────────────────────────────────────────────
 extension-manager
 gnome-boxes
+gnome-extensions-app
