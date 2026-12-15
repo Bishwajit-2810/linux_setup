@@ -37,8 +37,8 @@ makepkg -si
 sudo pacman -Syyu
 sudo pacman -S --needed base-devel
 sudo pacman -S archlinux-keyring
-sudo pacman -S nano vim git neofetch fastfetch htop bpytop bat curl wget unzip \
-    zip xz unrar tar p7zip rsync ntfs-3g exfat-utils bzip2 cmake gcc make clang \
+sudo pacman -S nano vim git fastfetch htop bpytop bat curl wget unzip \
+    zip xz unrar tar p7zip rsync ntfs-3g bzip2 cmake gcc make clang \
     cargo go nodejs linux-headers samba bleachbit nvtop cpufetch jdk-openjdk \
     intel-ucode
 
@@ -417,14 +417,14 @@ APPENDIX A — SYSTEM SERVICES QUICK STATUS
 sudo systemctl status bluetooth
 sudo systemctl status ufw
 sudo systemctl status preload
-sudo systemctl status touchegg.service
+#sudo systemctl status touchegg.service
 sudo systemctl status libvirtd.service
 sudo systemctl status xampp.service
 sudo systemctl status mongodb
 sudo systemctl status ollama.service
-sudo systemctl status mysqld
-sudo systemctl status thermald
-sudo systemctl status cpupower.service
+#sudo systemctl status mysqld
+#sudo systemctl status thermald
+#sudo systemctl status cpupower.service
 
 
 --------------------------------------------------------------------------------

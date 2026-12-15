@@ -30,7 +30,7 @@ curl
 dkms
 docker
 docker-compose
-exfat-utils
+#exfat-utils
 gcc
 git
 go
@@ -59,7 +59,7 @@ apostrophe
 cuda
 libva-nvidia-driver
 nvidia-container-toolkit
-nvidia-open-dkms
+#nvidia-open-dkms
 nvidia-settings
 nvidia-utils
 nvtop
@@ -190,6 +190,7 @@ discord
 drawio-desktop
 epiphany
 firefox-developer-edition
+vivaldi
 gimp
 icedtea-web
 inkscape
