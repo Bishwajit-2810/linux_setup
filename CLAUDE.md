@@ -4,9 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Repo Is
 
-A personal Linux post-installation toolkit covering two Arch-based distributions. The repo is split into one folder per distro — `arch/` and `cachyOs/` — each containing parallel setup scripts (one using `yay`, one using `paru`), plain-text package lists, and a manual-setup reference. Shared terminal/desktop configuration lives at the repo root in `config/` and `toolv2/`.
-
-CachyOS is Arch-based, so the two distro folders are intentionally near-identical in structure; they differ only in their package lists and a handful of distro-specific steps. See `PACKAGE_DIFF.md` for the exact package mismatches and the rationale behind each add/remove.
+A personal Arch Linux post-installation toolkit. The `arch/` folder contains parallel setup scripts (one using `yay`, one using `paru`), plain-text package lists, and a manual-setup reference. Shared terminal/desktop configuration lives at the repo root in `config/` and `toolv2/`.
 
 ## Repository Layout
 
@@ -18,20 +16,14 @@ CachyOS is Arch-based, so the two distro folders are intentionally near-identica
 │   ├── manual_setup.txt   — 33-section manual reference
 │   ├── packages/{pacman,aur,gnome,kde,flatpak,uninstall}.txt
 │   └── packages/system_setup.txt — service, libvirt network, and group directives
-├── cachyOs/               — CachyOS setup kit (same structure)
-│   ├── setup_yay.sh
-│   ├── setup_paru.sh
-│   ├── manual_setup.txt   — 35-section manual reference, CachyOS-adapted
-│   └── packages/{pacman,aur,gnome,kde,uninstall}.txt
 ├── config/                — shared drop-in config (.bashrc, starship, fastfetch)
 ├── toolv2/                — shared topic-grouped command references
-└── PACKAGE_DIFF.md        — arch vs cachyOs package differences + rationale
 ```
 
 ## Running the Setup Scripts
 
 ```bash
-cd arch      # or: cd cachyOs
+cd arch
 bash setup_yay.sh    # then choose option 6 (dry run) to preview
 bash setup_paru.sh
 
@@ -42,11 +34,9 @@ The interactive menu offers: install pacman packages, install AUR packages, inst
 
 ## Architecture
 
-**Per-distro folders** — `arch/` and `cachyOs/` each hold two parallel scripts (`setup_yay.sh`, `setup_paru.sh`) that are functionally identical except for the AUR helper used (`yay` vs `paru`). Package lists (`packages/pacman.txt`, `packages/aur.txt`, `packages/gnome.txt`, `packages/kde.txt`, `packages/uninstall.txt`, and Arch's `packages/flatpak.txt`) are plain text — one package per line, `#` comments and blank lines ignored — and are the primary thing to edit when adding/removing packages. Arch's `packages/system_setup.txt` is a directive list with one `service <unit>`, `network <libvirt-network>`, or `group <group>` entry per line.
+**Setup scripts and lists** — `arch/` holds two parallel scripts (`setup_yay.sh`, `setup_paru.sh`) that are functionally identical except for the AUR helper used (`yay` vs `paru`). Package lists (`packages/pacman.txt`, `packages/aur.txt`, `packages/gnome.txt`, `packages/kde.txt`, `packages/uninstall.txt`, and `packages/flatpak.txt`) are plain text — one package per line, `#` comments and blank lines ignored — and are the primary thing to edit when adding/removing packages. `packages/system_setup.txt` is a directive list with one `service <unit>`, `network <libvirt-network>`, or `group <group>` entry per line.
 
 **Desktop packages are split out** — packages genuinely tied to a specific *desktop* live in their own list, not in `pacman.txt`/`aur.txt`. GNOME packages (the shell, `gdm`, extensions, `gnome-tweaks`, `extension-manager`, `gnome-boxes`) live in `packages/gnome.txt` (menu option 3); KDE Plasma packages (the desktop/shell, `kwin`, `sddm`, `systemsettings`, Plasma integration like `plasma-nm`/`bluedevil`/`powerdevil`, and KDE apps like `dolphin`/`konsole`/`kate`) live in `packages/kde.txt` (menu option 4). Each is installed by its own function (`install_gnome_packages`, `install_kde_packages`) which always uses the AUR helper (`yay`/`paru` handle both repo and AUR packages). Install only the list matching your desktop; skip the others. Keep the scope tight: generic GTK4/libadwaita or Qt apps that run on any desktop belong in `aur.txt`, not here — only add a package to `gnome.txt`/`kde.txt` if it requires or only makes sense under that desktop.
-
-**arch vs cachyOs differences** — keep the two folders structurally in sync; only the package lists and distro-specific manual steps should diverge. The CachyOS scripts differ from Arch in two ways: the header reads "CACHYOS LINUX SETUP KIT", and `install_yay`/`install_paru` try `pacman -S` first (both helpers ship in the CachyOS repo / come pre-installed) before falling back to an AUR build. The CachyOS manual reference swaps in `chwd` for GPU drivers, `cachyos-rate-mirrors` for mirror ranking, and the `linux-cachyos` kernel. Whenever you change a package in one distro, decide whether it should change in the other and update `PACKAGE_DIFF.md`.
 
 **`config/`** (shared, repo root) — Drop-in configuration files meant to be copied to their target locations:
 
@@ -56,7 +46,7 @@ The interactive menu offers: install pacman packages, install AUR packages, inst
 
 **`toolv2/`** (shared, repo root) — Plain-text command references regrouped by category: `apps/`, `desktop/`, `runtime/`, `system/`. Use these when looking up by topic.
 
-**`manual_setup.txt`** (one per distro folder) — The canonical manual setup reference: `arch/` has 33 numbered sections (network → AUR helper → drivers → services → fonts → display → IDEs → runtimes → apps → AI → virt → DBs → misc) plus service-status and maintenance appendices; `cachyOs/` mirrors it with 35 sections and CachyOS-specific notes. Not meant to be executed top-to-bottom — pick the sections that apply.
+**`arch/manual_setup.txt`** — The canonical manual setup reference with 33 numbered sections (network → AUR helper → drivers → services → fonts → display → IDEs → runtimes → apps → AI → virt → DBs → misc) plus service-status and maintenance appendices. Not meant to be executed top-to-bottom — pick the sections that apply.
 
 ## Key Conventions
 
@@ -64,7 +54,7 @@ The interactive menu offers: install pacman packages, install AUR packages, inst
 - Logging helpers `log()`, `warn()`, `error()`, `info()` use ANSI colors (green/yellow/red/cyan).
 - Duplicate entries may exist in the package arrays intentionally (idempotent due to `--needed` flag in pacman/paru/yay).
 - Commented-out AUR packages (e.g. `#vscodium-bin`) mark packages known to have issues or intentionally skipped.
-- The `uninstall.txt` list targets bloat/replaced packages from a default install. On CachyOS, never list `cachyos-*` meta packages there — removing them breaks the curated setup.
+- The `uninstall.txt` list targets bloat/replaced packages from a default install.
 
 ## `.bashrc` Configuration
 

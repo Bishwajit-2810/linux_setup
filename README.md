@@ -1,19 +1,18 @@
-# 🚀 Arch & CachyOS Linux Setup Kit
+# 🚀 Arch Linux Setup Kit
 
-A personal collection of scripts and configuration files for a fast, consistent post-installation setup on **Arch Linux** and **CachyOS**.
+A personal collection of scripts and configuration files for a fast, consistent post-installation setup on **Arch Linux**.
 
 ---
 
 ## ✨ Features
 
 - **⚡ Automated Installation:** Interactive scripts to install packages from the official repos and the AUR using either `paru` or `yay`.
-- **🐧 Two Distros:** Separate `arch/` and `cachyOs/` kits with the same structure but distro-tuned package lists. See [`PACKAGE_DIFF.md`](PACKAGE_DIFF.md) for what differs and why.
-- **🔧 Editable Package Lists:** All packages live in plain text files under each distro's `packages/` folder — add or remove a package by editing a single line, no scripting needed.
+- **🔧 Editable Package Lists:** Packages live in plain text files under `arch/packages/` — add or remove a package by editing a single line, no scripting needed.
 - **🐢 Optional GNOME Layer:** Packages tied to the GNOME desktop (shell, `gdm`, extensions, tweaks, `gnome-boxes`) are split into `packages/gnome.txt` and installed via a dedicated menu option — skip it entirely on a non-GNOME desktop. Generic GTK apps stay in `aur.txt`.
 - **🐬 Optional KDE Layer:** Packages tied to the KDE Plasma desktop (Plasma shell, `kwin`, `sddm`, `systemsettings`, integration like `plasma-nm`/`bluedevil`/`powerdevil`, and KDE apps like `dolphin`/`konsole`/`kate`) are split into `packages/kde.txt` and installed via their own menu option — skip it on a non-KDE desktop. Generic Qt apps stay in `aur.txt`.
 - **🎨 Post-Installation Configuration:** The shared `config/` directory holds drop-in configs for `fastfetch`, `starship`, and a working `.bashrc`.
 - **🗂️ Organized Guides:** The shared `toolv2/` directory groups command references by topic for faster lookup.
-- **📖 Manual Setup Guide:** Each distro folder ships a `manual_setup.txt` documenting every manual step, organized into numbered sections.
+- **📖 Manual Setup Guide:** `arch/manual_setup.txt` documents manual steps in numbered sections.
 
 ---
 
@@ -33,11 +32,6 @@ A personal collection of scripts and configuration files for a fast, consistent 
 │       ├── flatpak.txt      — Flathub application IDs
 │       ├── system_setup.txt — services, libvirt networks & user groups
 │       └── uninstall.txt    — packages to remove (bloat / replaced apps)
-├── cachyOs/                 — CachyOS setup kit (same layout)
-│   ├── setup_paru.sh
-│   ├── setup_yay.sh
-│   ├── manual_setup.txt     — CachyOS-adapted manual reference (35 sections)
-│   └── packages/{pacman,aur,gnome,kde,uninstall}.txt
 ├── config/                  — shared drop-in configuration
 │   ├── .bashrc              — working bash config (starship, pyenv, nvm, flutter)
 │   ├── fastfetch/           — system-info display configs, presets, assets
@@ -47,7 +41,6 @@ A personal collection of scripts and configuration files for a fast, consistent 
 │   ├── desktop/             — battery (CPU/thermal), power_profiles (KDE), ai_local, fastfetch, …
 │   ├── runtime/             — paru, bash, node, python, anaconda
 │   └── system/              — ethernet, fonts, gdm, grub
-└── PACKAGE_DIFF.md          — arch vs cachyOs package diff + rationale
 ```
 
 ---
@@ -61,12 +54,10 @@ git clone https://github.com/Bishwajit-2810/arch_setup
 cd arch_setup
 ```
 
-**2. Pick your distro folder**
+**2. Enter the setup folder**
 
 ```bash
-cd arch        # on Arch Linux
-# or
-cd cachyOs     # on CachyOS
+cd arch
 ```
 
 **3. Edit package lists** _(optional)_
@@ -82,7 +73,7 @@ packages/flatpak.txt   — Flathub application IDs
 packages/uninstall.txt — packages to uninstall
 ```
 
-For Arch system setup actions, edit `packages/system_setup.txt`. Add one directive per line using `service <unit>`, `network <libvirt-network>`, or `group <group>`.
+For system setup actions, edit `packages/system_setup.txt`. Add one directive per line using `service <unit>`, `network <libvirt-network>`, or `group <group>`.
 
 **4. Make the script executable and run it**
 
@@ -94,7 +85,7 @@ chmod u+x setup_paru.sh && ./setup_paru.sh
 chmod u+x setup_yay.sh && ./setup_yay.sh
 ```
 
-On Arch the AUR helper is installed automatically if missing. On CachyOS both `paru` and `yay` are already available from the repos / pre-installed.
+The AUR helper is installed automatically if missing.
 
 **5. Follow the menu**
 
@@ -103,31 +94,22 @@ On Arch the AUR helper is installed automatically if missing. On CachyOS both `p
 2) Install AUR packages
 3) Install GNOME packages (desktop, extensions, GNOME apps)
 4) Install KDE packages (Plasma desktop, session, KDE apps)
-5) Uninstall packages
-6) Dry run (preview)
-7) Exit
+5) Install Flatpak apps
+6) Uninstall packages
+7) Dry run (preview)
+8) Configure system services and permissions
+9) Check setup status
+10) Exit
 ```
 
 ---
-
-## 🆚 Arch vs CachyOS
-
-The two kits share the same scripts and almost the same package lists. The differences exist because CachyOS:
-
-- ships `paru`/`yay` pre-installed and enables the CachyOS + Chaotic-AUR binary repos by default;
-- provides its own `cachyos-*` packages (keyring, mirrorlist, settings, kernel manager, `cachy-browser`, …);
-- handles GPU drivers with `chwd` instead of `nvidia-inst`, and ranks mirrors with `cachyos-rate-mirrors`;
-- defaults to the optimized `linux-cachyos` kernel.
-
-Every added/removed package and the reasoning is documented in [`PACKAGE_DIFF.md`](PACKAGE_DIFF.md).
 
 ---
 
 ## ⚠️ Important Notes
 
-- Always run **option 6 (dry run)** first to preview all changes before applying them.
+- Always run **option 7 (dry run)** first to preview package changes before applying them.
 - The scripts require `sudo` privileges.
-- Some packages need extra steps after install — check the distro's `manual_setup.txt` and the shared `toolv2/` references.
-- **CachyOS:** never add `cachyos-*` meta packages to `uninstall.txt` — removing them breaks the curated setup.
+- Some packages need extra steps after install — check `arch/manual_setup.txt` and the shared `toolv2/` references.
 
 **Happy Arching!** 😄
