@@ -1,3 +1,0 @@
-com.github.tenderowl.frog
-com.stremio.Stremio
-me.dusansimic.DynamicWallpaper

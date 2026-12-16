@@ -1,9 +1,0 @@
-# Add one action per line: service <unit>, network <libvirt-network>, or group <group>
-service portainer.service
-service preload
-service ollama.service
-service libvirtd.service
-service mongodb
-service docker.service
-network default
-group docker
