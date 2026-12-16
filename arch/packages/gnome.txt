@@ -1,8 +1,6 @@
 # GNOME desktop environment, shell extensions, and GNOME-native apps/tools.
-# Installed via the AUR helper (paru/yay) since this list mixes repo and AUR
+# Installed via the AUR helper (yay/paru) since this list mixes repo and AUR
 # packages. Skip this list entirely if you run a non-GNOME desktop.
-# NOTE: the CachyOS GNOME edition already ships gdm + the GNOME shell; --needed
-# makes re-running these harmless.
 
 # ── GNOME Desktop & Shell ─────────────────────────────────────────────────────
 gdm
@@ -16,3 +14,4 @@ ptyxis
 # ── GNOME Apps & Tools ────────────────────────────────────────────────────────
 extension-manager
 gnome-boxes
+gnome-extensions-app

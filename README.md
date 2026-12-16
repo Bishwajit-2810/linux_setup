@@ -30,6 +30,8 @@ A personal collection of scripts and configuration files for a fast, consistent 
 │       ├── aur.txt          — AUR packages
 │       ├── gnome.txt        — GNOME desktop, extensions & GNOME apps
 │       ├── kde.txt          — KDE Plasma desktop, session & KDE apps
+│       ├── flatpak.txt      — Flathub application IDs
+│       ├── system_setup.txt — services, libvirt networks & user groups
 │       └── uninstall.txt    — packages to remove (bloat / replaced apps)
 ├── cachyOs/                 — CachyOS setup kit (same layout)
 │   ├── setup_paru.sh
@@ -76,8 +78,11 @@ packages/pacman.txt    — official repo packages
 packages/aur.txt       — AUR packages
 packages/gnome.txt     — GNOME desktop / extensions / GNOME apps
 packages/kde.txt       — KDE Plasma desktop / session / KDE apps
+packages/flatpak.txt   — Flathub application IDs
 packages/uninstall.txt — packages to uninstall
 ```
+
+For Arch system setup actions, edit `packages/system_setup.txt`. Add one directive per line using `service <unit>`, `network <libvirt-network>`, or `group <group>`.
 
 **4. Make the script executable and run it**
 

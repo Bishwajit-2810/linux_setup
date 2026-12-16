@@ -1,7 +1,3 @@
-# NOTE: CachyOS ships paru pre-installed and enables the Chaotic-AUR repo by
-# default, so several entries that are AUR-only on stock Arch resolve straight
-# from a binary repo here (faster, no compile). Those are noted inline.
-
 # ── Development & Productivity ────────────────────────────────────────────────
 android-studio
 firebase-tools-bin
@@ -33,23 +29,22 @@ ibus-avro-git
 # ── Apps ──────────────────────────────────────────────────────────────────────
 google-chrome
 hydra-launcher-bin
-devtoolbox
+#devtoolbox
 lorien-bin
 onlyoffice-bin
 parabolic
 pencil
 planify
+proton-vpn-gtk-app
 protonplus
-protonup-qt-bin
+protontricks
+protonup-qt
 xnviewmp
 zoom
 
 # ── Gaming ────────────────────────────────────────────────────────────────────
 heroic-games-launcher-bin
+lutris
 
-# ── In Chaotic-AUR / CachyOS repo on CachyOS (install via pacman instead) ──────
-# extension-manager   → moved to packages/pacman.txt
-# proton-vpn-gtk-app  → moved to packages/pacman.txt
-# protontricks        → moved to packages/pacman.txt
-# lutris              → moved to packages/pacman.txt
-# preload             → available from CachyOS repo as `preload`
+# ── System ────────────────────────────────────────────────────────────────────
+preload

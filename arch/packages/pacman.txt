@@ -1,22 +1,3 @@
-# ── CachyOS Repo (not present on stock Arch) ───────────────────────────────────
-# These ship from the CachyOS repositories and have no plain-Arch equivalent.
-cachyos-keyring
-cachyos-mirrorlist
-cachyos-v3-mirrorlist
-cachyos-rate-mirrors
-cachyos-settings
-cachyos-hello
-cachyos-kernel-manager
-cachyos-fish-config
-cachyos-zsh-config
-cachy-browser
-chwd
-octopi
-paru
-fish
-linux-cachyos
-linux-cachyos-headers
-
 # ── Terminal & Shell ──────────────────────────────────────────────────────────
 bash-completion
 bat
@@ -30,13 +11,13 @@ nano
 ranger
 sl
 starship
-#tldr
+tldr
 tree
 vi
 vim
 yazi
 lutris
-protontricks
+protontricks  
 proton-vpn-gtk-app
 
 # ── Development ───────────────────────────────────────────────────────────────
@@ -71,20 +52,18 @@ tk
 uv
 wget
 xz
-#zlib
+zlib
 apostrophe
 
 # ── NVIDIA & GPU ──────────────────────────────────────────────────────────────
-# Prefer `sudo chwd -a` (CachyOS Hardware Detection) over manual driver installs.
 cuda
-lib32-nvidia-utils
-lib32-vulkan-intel
 libva-nvidia-driver
 nvidia-container-toolkit
-nvidia-open-dkms
+#nvidia-open-dkms
 nvidia-settings
 nvidia-utils
 nvtop
+rocm-hip-sdk
 vulkan-intel
 vulkan-tools
 vulkan-validation-layers
@@ -115,7 +94,7 @@ libxv
 obs-studio
 pipewire
 pipewire-alsa
-#pipewire-jack
+pipewire-jack
 pipewire-pulse
 vlc
 wavpack
@@ -128,6 +107,7 @@ adobe-source-sans-fonts
 aspell-en
 enchant
 hunspell-en_US
+hunspell-en_us
 languagetool
 libmythes
 mythes-en
@@ -135,6 +115,7 @@ noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji
 noto-fonts-extra
+pkgstats
 ttf-anonymous-pro
 ttf-bitstream-vera
 ttf-dejavu
@@ -153,7 +134,8 @@ virt-manager
 virt-viewer
 
 # ── System & Hardware ─────────────────────────────────────────────────────────
-android-tools
+#android-tools
+archlinux-keyring
 bluez
 bluez-utils
 cpufetch
@@ -169,6 +151,7 @@ guvcview
 hwinfo
 intel-ucode
 inxi
+linux-headers
 lm_sensors
 mesa
 mesa-utils
@@ -207,6 +190,7 @@ discord
 drawio-desktop
 epiphany
 firefox-developer-edition
+vivaldi
 gimp
 icedtea-web
 inkscape
@@ -216,10 +200,11 @@ krita
 libreoffice-fresh
 mpv
 mysql-workbench
+mysql
 potrace
 pycharm-community-edition
 qbittorrent
 spotify-launcher
 steam
 telegram-desktop
-thunderbird
+#thunderbird
