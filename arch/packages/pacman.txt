@@ -134,7 +134,7 @@ virt-manager
 virt-viewer
 
 # ── System & Hardware ─────────────────────────────────────────────────────────
-android-tools
+#android-tools
 archlinux-keyring
 bluez
 bluez-utils
@@ -200,6 +200,7 @@ krita
 libreoffice-fresh
 mpv
 mysql-workbench
+mysql
 potrace
 pycharm-community-edition
 qbittorrent

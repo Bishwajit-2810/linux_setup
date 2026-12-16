@@ -14,4 +14,4 @@ pycharm-community-edition
 pencil
 #devtoolbox
 #lmstudio-bin
-
+lorien-bin 
